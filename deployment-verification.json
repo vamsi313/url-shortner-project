@@ -1,0 +1,35 @@
+{
+  "verified_on": "2026-12-13",
+  "source_commit": "67ea4d8e990c14f748b13cd6a52aa2411805760b",
+  "addresses": {
+    "website": "https://url-shortener-vamsi313.vercel.app",
+    "backend": "https://url-shortener-vamsi313.onrender.com",
+    "github": "https://github.com/vamsi313/url-shortner-project",
+    "render_dashboard": "https://dashboard.render.com/web/srv-dcfb4rt6e07s73c63tt0",
+    "render_deploy": "https://dashboard.render.com/web/srv-dcfb4rt6e07s73c63tt0/deploys/dep-dcfb4s56e07s73c63ur0",
+    "vercel_dashboard": "https://vercel.com/vamsi313s-projects/url-shortener-vamsi313",
+    "vercel_deploy": "https://vercel.com/vamsi313s-projects/url-shortener-vamsi313/AMeinxdRa5nynNmAhXgySgGdYwQ8",
+    "source_commit": "67ea4d8e990c14f748b13cd6a52aa2411805760b"
+  },
+  "junit": {
+    "tests": 26,
+    "failures": 0,
+    "errors": 0
+  },
+  "local_http_and_postgresql_checks": 26,
+  "public_https_checks": 22,
+  "frontend_build": "passed",
+  "local_existing_rows_preserved": 2,
+  "cloud_browser": {
+    "form": "passed",
+    "copy_button": "passed",
+    "clipboard_matches_generated_link": true,
+    "redirect": "https://github.com/vamsi313/url-shortner-project"
+  },
+  "public_demo_link": "https://url-shortener-vamsi313.onrender.com/oFFoGr",
+  "database_schema": "url_shortener",
+  "database_expiry_observed": "2027-01-12",
+  "redis_required": false,
+  "frontend_branding_commit": "ea4858ceccae12bedbb9635ab69e53fc93ce8e41",
+  "project_name": "QuickLink"
+}

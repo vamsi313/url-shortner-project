@@ -1,0 +1,218 @@
+[
+  {
+    "path": "backend/src/main/java/com/urlshortener/model/Url.java",
+    "first_line": 16,
+    "last_line": 32,
+    "sha256": "46472821e834665336ba1a765788aee1fb37d53042b930e2ac1cb8809024c0e4"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/model/Url.java",
+    "first_line": 41,
+    "last_line": 47,
+    "sha256": "46472821e834665336ba1a765788aee1fb37d53042b930e2ac1cb8809024c0e4"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/repository/UrlRepository.java",
+    "first_line": 9,
+    "last_line": 15,
+    "sha256": "fdda85fb79da8869a0b986b8fc59559b0b2e7e15d1f433892aec23baa864bc88"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/UrlShortenerApplication.java",
+    "first_line": 1,
+    "last_line": 12,
+    "sha256": "d483bd285bdf777e085d52002a6e9f977a3a4dca3a487d6025113468911263bc"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/service/UrlShortenerService.java",
+    "first_line": 21,
+    "last_line": 25,
+    "sha256": "b13da9c85a968c1b8fb3192157a13c550657c466fb4fc08960467a690815a1cd"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/controller/UrlController.java",
+    "first_line": 20,
+    "last_line": 24,
+    "sha256": "c6f7272c485beab7bdb30a2567b5539e20bf63fed5a47c427493f3ebe34e7a71"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/model/dto/ShortenRequest.java",
+    "first_line": 6,
+    "last_line": 11,
+    "sha256": "9f97fd7b7f12a8de691bb04b5620d416c16129676a359fa32180f072c9c7413c"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/model/dto/ShortenResponse.java",
+    "first_line": 3,
+    "last_line": 14,
+    "sha256": "6e19cfb02e967274cfe00d83cc5022ac49a7968ae052a25dc4c0bf22e66666a0"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/service/UrlShortenerService.java",
+    "first_line": 27,
+    "last_line": 43,
+    "sha256": "b13da9c85a968c1b8fb3192157a13c550657c466fb4fc08960467a690815a1cd"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/service/UrlShortenerService.java",
+    "first_line": 77,
+    "last_line": 84,
+    "sha256": "b13da9c85a968c1b8fb3192157a13c550657c466fb4fc08960467a690815a1cd"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/service/UrlShortenerService.java",
+    "first_line": 55,
+    "last_line": 76,
+    "sha256": "b13da9c85a968c1b8fb3192157a13c550657c466fb4fc08960467a690815a1cd"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/service/UrlShortenerService.java",
+    "first_line": 36,
+    "last_line": 42,
+    "sha256": "b13da9c85a968c1b8fb3192157a13c550657c466fb4fc08960467a690815a1cd"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/service/UrlShortenerService.java",
+    "first_line": 44,
+    "last_line": 54,
+    "sha256": "b13da9c85a968c1b8fb3192157a13c550657c466fb4fc08960467a690815a1cd"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/controller/UrlController.java",
+    "first_line": 25,
+    "last_line": 31,
+    "sha256": "c6f7272c485beab7bdb30a2567b5539e20bf63fed5a47c427493f3ebe34e7a71"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/model/dto/ErrorResponse.java",
+    "first_line": 3,
+    "last_line": 8,
+    "sha256": "86bc26d6ff79588cd2c2e2d2b94a9754996d11a86d6ddeff4c91e82e2f1fa5c2"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/exception/GlobalExceptionHandler.java",
+    "first_line": 50,
+    "last_line": 55,
+    "sha256": "cd48face4ff77d8dc46f459f560c4427c9de489f27e45977835a290e6760e14b"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/controller/UrlController.java",
+    "first_line": 32,
+    "last_line": 35,
+    "sha256": "c6f7272c485beab7bdb30a2567b5539e20bf63fed5a47c427493f3ebe34e7a71"
+  },
+  {
+    "path": "frontend/src/main.jsx",
+    "first_line": 1,
+    "last_line": 7,
+    "sha256": "74a1614755718f9365a785e30aa367f57c93dbb10ee49db21619696a98de9be7"
+  },
+  {
+    "path": "frontend/src/App.jsx",
+    "first_line": 8,
+    "last_line": 12,
+    "sha256": "e282489777be72f6886094e357fbcf6ed11760aab4eff20e78c05653c3463bab"
+  },
+  {
+    "path": "frontend/src/App.jsx",
+    "first_line": 14,
+    "last_line": 40,
+    "sha256": "e282489777be72f6886094e357fbcf6ed11760aab4eff20e78c05653c3463bab"
+  },
+  {
+    "path": "frontend/src/components/UrlForm.jsx",
+    "first_line": 1,
+    "last_line": 15,
+    "sha256": "33bedf75f4d67bde28ac3399c7326cfcc19bb8cd2c7f9caaf87610fad974740e"
+  },
+  {
+    "path": "frontend/src/components/ShortUrlResult.jsx",
+    "first_line": 3,
+    "last_line": 16,
+    "sha256": "b502dd41eb6cd4dda24fbf0f0e0da94030175faadaf45dca041c2961f1d4ce32"
+  },
+  {
+    "path": "frontend/src/components/ShortUrlResult.jsx",
+    "first_line": 21,
+    "last_line": 23,
+    "sha256": "b502dd41eb6cd4dda24fbf0f0e0da94030175faadaf45dca041c2961f1d4ce32"
+  },
+  {
+    "path": "frontend/src/services/api.js",
+    "first_line": 1,
+    "last_line": 1,
+    "sha256": "a87fea369f2df9c03203217179472b4b7bf14f7b98bd5914a6f71ce5ea630dab"
+  },
+  {
+    "path": "frontend/src/services/api.js",
+    "first_line": 27,
+    "last_line": 42,
+    "sha256": "a87fea369f2df9c03203217179472b4b7bf14f7b98bd5914a6f71ce5ea630dab"
+  },
+  {
+    "path": "frontend/src/services/api.js",
+    "first_line": 4,
+    "last_line": 26,
+    "sha256": "a87fea369f2df9c03203217179472b4b7bf14f7b98bd5914a6f71ce5ea630dab"
+  },
+  {
+    "path": "backend/src/main/resources/application.properties.example",
+    "first_line": 1,
+    "last_line": 10,
+    "sha256": "f2ffbdaeb49b73834a5f6aaa6529c2e67aea0472f94a3c00667d353c5ffa3199"
+  },
+  {
+    "path": "backend/src/test/java/com/urlshortener/UrlShortenerApplicationTests.java",
+    "first_line": 89,
+    "last_line": 98,
+    "sha256": "2c9ec464fbadf80b5f3266e0d0c2bef46cd829e72905569ba9bfb5f2ba4f01b4"
+  },
+  {
+    "path": "Dockerfile",
+    "first_line": 1,
+    "last_line": 16,
+    "sha256": "1bb65c3f38a19a33bd039ae53d46a4b06b914691df4a14796da9ee16af7f0c30"
+  },
+  {
+    "path": "backend/src/main/resources/application-prod.properties",
+    "first_line": 1,
+    "last_line": 15,
+    "sha256": "fc829a4b1ad8d7a13d389b050ba45a32cf9e1278e924acde839b79ee0e355151"
+  },
+  {
+    "path": "Dockerfile",
+    "first_line": 1,
+    "last_line": 16,
+    "sha256": "1bb65c3f38a19a33bd039ae53d46a4b06b914691df4a14796da9ee16af7f0c30"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/controller/UrlController.java",
+    "first_line": 32,
+    "last_line": 35,
+    "sha256": "c6f7272c485beab7bdb30a2567b5539e20bf63fed5a47c427493f3ebe34e7a71"
+  },
+  {
+    "path": "backend/src/main/resources/application-prod.properties",
+    "first_line": 1,
+    "last_line": 15,
+    "sha256": "fc829a4b1ad8d7a13d389b050ba45a32cf9e1278e924acde839b79ee0e355151"
+  },
+  {
+    "path": "frontend/vercel.json",
+    "first_line": 1,
+    "last_line": 1,
+    "sha256": "083af92aab2bfa4eb601432b066932bc4292c08bd332a873c000e02208384891"
+  },
+  {
+    "path": "frontend/src/services/api.js",
+    "first_line": 1,
+    "last_line": 1,
+    "sha256": "a87fea369f2df9c03203217179472b4b7bf14f7b98bd5914a6f71ce5ea630dab"
+  },
+  {
+    "path": "backend/src/main/java/com/urlshortener/config/CorsConfig.java",
+    "first_line": 13,
+    "last_line": 21,
+    "sha256": "21b3b0fd9b11553409b3bfffbdd0667a62c845a7936f688188b64e5d004666a6"
+  }
+]

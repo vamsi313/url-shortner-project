@@ -1,6 +1,12 @@
-# URL Shortener
+# QuickLink
 
 A small full-stack application that turns long web addresses into short, shareable links. Open a short link and your browser is redirected to the original website.
+
+## Live project
+
+- [Open the website](https://url-shortener-vamsi313.vercel.app)
+- [Backend health](https://url-shortener-vamsi313.onrender.com/health)
+- [Example short link to this repository](https://url-shortener-vamsi313.onrender.com/oFFoGr)
 
 ## How it works
 
@@ -57,3 +63,9 @@ Website: http://localhost:5190. Backend: http://localhost:8082. PostgreSQL: loca
 | `GET /health` | JSON identifying this application |
 
 Run backend checks with `mvn -f backend/pom.xml test` and build the frontend with `npm run build` from `frontend`.
+
+## Learning guides
+
+- [Complete study guide (36 pages)](output/pdf/QuickLink_Complete_Study_Guide.pdf)
+- [Deployment guide (10 pages)](output/pdf/QuickLink_Deployment_Guide.pdf)
+- [Deployment settings and verification](DEPLOYMENT.md)

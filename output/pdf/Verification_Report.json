@@ -1,0 +1,30 @@
+{
+  "documents": [
+    {
+      "file": "QuickLink_Complete_Study_Guide.pdf",
+      "pages": 36,
+      "words": 6457,
+      "minimum_page_words": 128,
+      "bookmarks": 52,
+      "links": 15,
+      "bytes": 186371,
+      "text_bounds_passed": true,
+      "private_value_scan_passed": true,
+      "replacement_glyph_scan_passed": true
+    },
+    {
+      "file": "QuickLink_Deployment_Guide.pdf",
+      "pages": 10,
+      "words": 1572,
+      "minimum_page_words": 122,
+      "bookmarks": 20,
+      "links": 8,
+      "bytes": 121945,
+      "text_bounds_passed": true,
+      "private_value_scan_passed": true,
+      "replacement_glyph_scan_passed": true
+    }
+  ],
+  "source_excerpts": 36,
+  "source_hashes_passed": true
+}
