@@ -34,3 +34,13 @@ dist-ssr/
 # Maven portable tools/binaries
 backend/tools/
 backend/mvnw.tar.gz
+
+# Local credentials, tools and generated documentation previews
+backend/src/main/resources/application.properties
+deployment-private/
+.env
+.env.*
+.vercel/
+**/.vercel/
+tmp/
+__pycache__/

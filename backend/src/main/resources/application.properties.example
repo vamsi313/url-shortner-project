@@ -1,0 +1,10 @@
+# Copy this file to application.properties for local development.
+spring.application.name=url-shortener
+server.port=8082
+spring.datasource.url=jdbc:postgresql://localhost:5433/urlshortener
+spring.datasource.username=postgres
+spring.datasource.password=YOUR_LOCAL_POSTGRES_PASSWORD
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false
+app.base-url=http://localhost:8082
+app.frontend-url=http://localhost:5190

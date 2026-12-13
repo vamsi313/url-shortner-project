@@ -1,205 +1,59 @@
-# URL Shortener Service
+# URL Shortener
 
-A simple, robust, and clean full-stack URL Shortener Service built for student resumes and interview demonstrations.
+A small full-stack application that turns long web addresses into short, shareable links. Open a short link and your browser is redirected to the original website.
 
----
+## How it works
 
-## 📌 Project Overview
+1. Paste a complete HTTP or HTTPS URL into the React form.
+2. Spring Boot validates it and generates a random six-character code.
+3. PostgreSQL saves the original address and its unique code.
+4. The application displays a link you can open or copy.
+5. Opening the link returns an HTTP 302 redirect to the saved address.
 
-The **URL Shortener Service** allows users to input any long URL and receive an alphanumeric short URL. When the shortened URL is visited in a web browser, the user is redirected immediately to the original destination. 
+## Tech stack
 
-The backend employs a **Cache-Aside pattern using Redis** on top of **PostgreSQL** to handle fast, low-latency lookups during redirection.
+- **Frontend:** React, JavaScript, Vite, Fetch API, plain CSS.
+- **Backend:** Java 17, Spring Boot, Spring Web, Bean Validation, Spring Data JPA.
+- **Database:** PostgreSQL.
+- **Structure:** Controller -> Service -> Repository -> Database, using `@Autowired` fields.
 
----
+## Main parts
 
-## 🚀 Tech Stack
+| Part | Responsibility |
+| --- | --- |
+| `App`, `UrlForm`, `ShortUrlResult` | Form state, submission, result display and copying |
+| `api.js` | Backend connection, bounded wake-up checks and the POST request |
+| `UrlController` | Create-link API, 302 redirect and health endpoint |
+| `UrlShortenerService` | URL validation, code generation and collision handling |
+| `UrlRepository` and `Url` | Store and find the mapping in PostgreSQL |
+| `GlobalExceptionHandler` | Clear errors without exposing database details |
 
-### Frontend
-- **React** (v18)
-- **Vite** (Build Tool & Dev Server)
-- **JavaScript (ES6+)**
-- **Fetch API**
-- **Custom CSS** (Clean, centered card layout without bulky dependencies)
+There is no Redis, account system, image upload, or AI model. Short links have no application expiry setting; they depend on the saved database records remaining available.
 
-### Backend
-- **Java 17**
-- **Spring Boot 3**
-- **Spring Web** (REST API & Redirection)
-- **Spring Data JPA & Hibernate** (ORM)
-- **PostgreSQL** (Primary Relational Database)
-- **Redis & Spring Data Redis** (In-Memory Cache)
-- **Maven** (Dependency & Build Management)
+## Run locally
 
----
+Create a PostgreSQL database named `urlshortener`. Copy `backend/src/main/resources/application.properties.example` to `application.properties` and set your local PostgreSQL password there. The real local file is excluded from Git.
 
-## 🏛️ Application Architecture
-
-```
-React Frontend (http://localhost:5173)
-       │
-       │ Fetch API (POST /api/urls/shorten)
-       ▼
-Spring Boot REST API (http://localhost:8080)
-       │
-       ├─────────────────────────┐
-       ▼                         ▼
-  Redis Cache            PostgreSQL Database
- (shortCode → URL)       (Persisted URL Entity)
+```powershell
+mvn -f backend/pom.xml spring-boot:run
 ```
 
----
+In a second terminal:
 
-## 📂 Project Structure
-
-```
-URL SHORTNER SERVICE/
-├── backend/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/com/urlshortener/
-│   │   │   │   ├── config/
-│   │   │   │   │   ├── CorsConfig.java
-│   │   │   │   │   └── RedisConfig.java
-│   │   │   │   ├── controller/
-│   │   │   │   │   └── UrlController.java
-│   │   │   │   ├── model/
-│   │   │   │   │   ├── Url.java
-│   │   │   │   │   └── dto/
-│   │   │   │   │       ├── ShortenRequest.java
-│   │   │   │   │       └── ShortenResponse.java
-│   │   │   │   ├── repository/
-│   │   │   │   │   └── UrlRepository.java
-│   │   │   │   ├── service/
-│   │   │   │   │   └── UrlShortenerService.java
-│   │   │   │   └── UrlShortenerApplication.java
-│   │   │   └── resources/
-│   │   │       └── application.properties
-│   │   └── test/
-│   │       └── java/com/urlshortener/UrlShortenerApplicationTests.java
-│   └── pom.xml
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── UrlForm.jsx
-│   │   │   └── ShortUrlResult.jsx
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── index.html
-│   ├── vite.config.js
-│   └── package.json
-│
-└── README.md
-```
-
----
-
-## 🗄️ Database Setup (PostgreSQL)
-
-1. Open your PostgreSQL terminal (e.g. `psql`) or pgAdmin.
-2. Create the database named `urlshortener`:
-   ```sql
-   CREATE DATABASE urlshortener;
-   ```
-3. Open `backend/src/main/resources/application.properties` and configure your credentials:
-   ```properties
-   spring.datasource.url=jdbc:postgresql://localhost:5432/urlshortener
-   spring.datasource.username=YOUR_POSTGRES_USERNAME
-   spring.datasource.password=YOUR_POSTGRES_PASSWORD
-   ```
-> *Note: Hibernate will automatically create the `urls` table on startup (`spring.jpa.hibernate.ddl-auto=update`).*
-
----
-
-## ⚡ Redis Setup
-
-Ensure Redis is running locally on the default port (`6379`).
-
-- **Linux / Mac (Homebrew)**:
-  ```bash
-  redis-server
-  ```
-- **Windows**: Start the Redis service or run using WSL:
-  ```bash
-  redis-server
-  ```
-
----
-
-## 🛠️ Running the Application Locally
-
-### 1. Start the Backend
-Open a terminal in the `backend` folder:
-```bash
-cd backend
-mvn clean spring-boot:run
-```
-The Spring Boot backend will start on `http://localhost:8080`.
-
-### 2. Start the Frontend
-Open a new terminal in the `frontend` folder:
-```bash
+```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
-The React frontend will start on `http://localhost:5173`.
 
----
+Website: http://localhost:5190. Backend: http://localhost:8082. PostgreSQL: localhost:5433.
 
-## 📡 API Endpoints
+## Endpoints
 
-### 1. Shorten URL
-- **Endpoint**: `POST /api/urls/shorten`
-- **Request Body**:
-  ```json
-  {
-    "originalUrl": "https://www.example.com/very/long/url"
-  }
-  ```
-- **Response** (`200 OK`):
-  ```json
-  {
-    "shortUrl": "http://localhost:8080/aB3x9Z"
-  }
-  ```
+| Request | Result |
+| --- | --- |
+| `POST /api/urls/shorten` with `{ "originalUrl": "https://example.com/path" }` | `{ "shortUrl": "http://localhost:8082/abc123" }` (example code) |
+| `GET /{shortCode}` | 302 + Location header, or 404 |
+| `GET /health` | JSON identifying this application |
 
-### 2. URL Redirection
-- **Endpoint**: `GET /{shortCode}`
-- **Example**: `http://localhost:8080/aB3x9Z`
-- **Response**: HTTP `302 Found` with `Location` header directing to the original URL. If not found, returns `404 Not Found`.
-
----
-
-## 🧠 Redis Caching & Cache-Aside Pattern
-
-When a redirection request (`GET /{shortCode}`) arrives:
-
-1. **Cache Lookup**: Spring Boot checks Redis for key `shortCode`.
-2. **Cache Hit (⚡ Fast)**: If found, the original URL is retrieved directly from memory and redirected immediately without querying PostgreSQL.
-3. **Cache Miss (🐢 DB Fallback)**: If key is not in Redis:
-   - Spring Boot queries PostgreSQL using `UrlRepository.findByShortCode(shortCode)`.
-   - If found, it stores the mapping `shortCode -> originalUrl` in Redis with a **1-hour TTL (Time To Live)**.
-   - The user is redirected to the original URL.
-4. **Resilience**: If Redis is temporarily down, the service gracefully catches the exception, logs a warning, and falls back to PostgreSQL directly.
-
----
-
-## 🎯 How URL Redirection Works
-
-1. A user enters `https://example.com/articles/2026/react-spring-boot` in the React frontend.
-2. React sends a `POST` request to `/api/urls/shorten`.
-3. Backend generates a 6-character Base62 code (e.g. `k8W2qA`), stores the record in PostgreSQL, and caches it in Redis.
-4. React displays `http://localhost:8080/k8W2qA` with a copy button.
-5. Opening `http://localhost:8080/k8W2qA` hits Spring Boot's redirect endpoint, which responds with an HTTP `302 Found` header containing `Location: https://example.com/articles/2026/react-spring-boot`, causing the browser to redirect.
-
----
-
-## 💡 Future Improvements (Interview Talking Points)
-
-- **Custom Aliases**: Allow users to define their own custom short code (e.g., `http://localhost:8080/my-portfolio`).
-- **Click Analytics**: Track click counts, timestamps, user-agent details, and referrers.
-- **Expiration Policies**: Allow users to set custom expiry times for links.
-- **Rate Limiting**: Protect the shortening API from abuse using Redis Token Bucket / Bucket4j.
+Run backend checks with `mvn -f backend/pom.xml test` and build the frontend with `npm run build` from `frontend`.

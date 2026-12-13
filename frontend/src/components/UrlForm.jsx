@@ -1,25 +1,15 @@
-import React from 'react';
-
-function UrlForm({ originalUrl, setOriginalUrl, handleSubmit, isLoading }) {
+export default function UrlForm({ originalUrl, setOriginalUrl, handleSubmit, isLoading }) {
   return (
-    <form className="url-form" onSubmit={handleSubmit}>
-      <input
-        type="text"
-        className="url-input"
-        placeholder="Enter your long URL"
-        value={originalUrl}
-        onChange={(e) => setOriginalUrl(e.target.value)}
-        disabled={isLoading}
-      />
-      <button 
-        type="submit" 
-        className="submit-btn" 
-        disabled={isLoading}
-      >
-        {isLoading ? 'Shortening URL...' : 'Shorten URL'}
-      </button>
+    <form onSubmit={handleSubmit}>
+      <label htmlFor="original-url">Your long URL</label>
+      <div className="input-row">
+        <input id="original-url" type="url" placeholder="https://example.com/your-long-link"
+          value={originalUrl} onChange={event => setOriginalUrl(event.target.value)}
+          required maxLength={2048} disabled={isLoading} autoComplete="url" />
+        <button type="submit" disabled={isLoading}>
+          {isLoading ? 'Working...' : 'Shorten link'} <span aria-hidden="true">↗</span>
+        </button>
+      </div>
     </form>
   );
 }
-
-export default UrlForm;

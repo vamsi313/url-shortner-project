@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/target
+frontend
+backend/tools
+backend/mvnw.tar.gz
+backend/src/main/resources/application.properties
+deployment-private
+documentation_tools
+output
+tmp
+**/*.log
