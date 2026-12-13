@@ -41,8 +41,8 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="site-header">
-        <a className="brand" href="/" aria-label="URL Shortener home">
-          <span className="brand-icon" aria-hidden="true">↗</span> URL<span>Shortener</span>
+        <a className="brand" href="/" aria-label="QuickLink home">
+          <span className="brand-icon" aria-hidden="true">↗</span> Quick<span>Link</span>
         </a>
         <span className="header-note"><i /> Small links. Simple sharing.</span>
       </header>
