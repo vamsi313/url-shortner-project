@@ -2,6 +2,7 @@ import { useState } from 'react';
 import UrlForm from './components/UrlForm';
 import ShortUrlResult from './components/ShortUrlResult';
 import { shortenUrl } from './services/api';
+import Icon from './components/Icon';
 import './App.css';
 
 export default function App() {
@@ -40,34 +41,39 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#shorten-workspace">Skip to URL shortener</a>
       <header className="site-header">
         <a className="brand" href="/" aria-label="QuickLink home">
-          <span className="brand-icon" aria-hidden="true">↗</span> Quick<span>Link</span>
+          <span className="brand-icon"><Icon size={23} /></span> Quick<span>Link</span><span className="brand-period">.</span>
         </a>
-        <span className="header-note"><i /> Small links. Simple sharing.</span>
+        <span className="header-note"><i /> LESS FRICTION. MORE CONNECTION.</span>
       </header>
       <main>
         <section className="intro">
-          <p className="eyebrow">LESS LINK. MORE POSSIBILITY.</p>
-          <h1>Long link?<br />Let's make it <span>simple.</span></h1>
-          <p className="intro-copy">Turn a long web address into a clean, shareable link.<br className="desktop-break" /> Paste it below, shorten it, and pass it on.</p>
+          <p className="eyebrow"><span /> SMALL LINKS. BIG POSSIBILITIES.</p>
+          <h1>Long story.<br /><span>Short link.</span></h1>
+          <p className="intro-copy">Give your next destination a shorter address.<br className="desktop-break" /> Clean links. Easy sharing. Straight to the point.</p>
+          <div className="intro-tags"><span><Icon name="bolt" size={14} /> Simple by design</span><span><Icon name="shield" size={14} /> HTTP &amp; HTTPS</span><span><Icon name="globe" size={14} /> No account needed</span></div>
         </section>
-        <section className="form-card" aria-labelledby="form-title">
-          <div className="card-heading"><span className="small-icon" aria-hidden="true">↗</span><div><h2 id="form-title">A shorter way to share</h2><p>Your next small link starts here.</p></div></div>
+        <section className="form-card" id="shorten-workspace" aria-labelledby="form-title">
+          <div className="workspace-bar"><div className="window-dots"><i /><i /><i /></div><span>THE LINK WORKSPACE</span><span className="workspace-number">01 / CREATE</span></div>
+          <div className="workspace-content">
+          <div className="card-heading"><span className="small-icon"><Icon size={24} /></span><div><h2 id="form-title">Make room for a shorter link.</h2><p>Paste a destination. We’ll take it from here.</p></div></div>
           <UrlForm originalUrl={originalUrl} setOriginalUrl={setOriginalUrl}
             handleSubmit={handleShorten} isLoading={loading} />
           {loading && <p className="server-status" role="status"><span className="spinner" />{status}</p>}
           {error && <p className="error-msg" role="alert">{error}</p>}
           {shortUrl && <ShortUrlResult key={shortUrl} shortUrl={shortUrl} />}
-          <p className="form-note">No account needed. Just paste, shorten, and share.</p>
+          <p className="form-note"><Icon name="shield" size={14} /> Just the link. No sign-up, no extra steps.</p>
+          </div>
         </section>
         <section className="steps" aria-label="How it works">
-          <article><span>01</span><h3>Paste your link</h3><p>Use a complete web address beginning with http:// or https://.</p></article>
-          <article><span>02</span><h3>Make it shorter</h3><p>We create a unique link that points to your original destination.</p></article>
-          <article><span>03</span><h3>Share it anywhere</h3><p>Copy your link. Opening it takes visitors to the original page.</p></article>
+          <article><div className="step-top"><span>01</span><Icon size={20} /></div><h3>Drop a destination.</h3><p>Start with any complete HTTP or HTTPS web address.</p></article>
+          <article><div className="step-top"><span>02</span><Icon name="bolt" size={20} /></div><h3>Keep the essentials.</h3><p>Get a unique short link to your original destination.</p></article>
+          <article><div className="step-top"><span>03</span><Icon name="arrow" size={20} /></div><h3>Send it into the world.</h3><p>Copy, share, and take people straight where they need to go.</p></article>
         </section>
       </main>
-      <footer>Made for the little things that make sharing easier.</footer>
+      <footer><span className="footer-brand"><Icon size={16} /> QuickLink</span><span>A little less link. A lot less friction.</span><a href="#shorten-workspace">MAKE A LINK <Icon name="arrow" size={14} /></a></footer>
     </div>
   );
 }
