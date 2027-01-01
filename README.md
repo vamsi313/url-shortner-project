@@ -20,7 +20,7 @@ A small full-stack application that turns long web addresses into short, shareab
 
 - **Frontend:** React, JavaScript, Vite, Fetch API, plain CSS.
 - **Backend:** Java 17, Spring Boot, Spring Web, Bean Validation, Spring Data JPA.
-- **Database:** PostgreSQL.
+- **Database:** PostgreSQL, hosted on Neon in production.
 - **Structure:** Controller -> Service -> Repository -> Database, using `@Autowired` fields.
 
 ## Main parts

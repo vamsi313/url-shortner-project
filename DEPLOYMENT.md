@@ -1,6 +1,6 @@
 # QuickLink deployment
 
-Verified on 13 December 2026. Initial backend source: `67ea4d8e990c14f748b13cd6a52aa2411805760b`.
+Initial deployment verified on 13 December 2026. Initial backend source: `67ea4d8e990c14f748b13cd6a52aa2411805760b`.
 
 ## Addresses
 
@@ -12,7 +12,7 @@ Verified on 13 December 2026. Initial backend source: `67ea4d8e990c14f748b13cd6a
 - Render: https://dashboard.render.com/web/srv-dcfb4rt6e07s73c63tt0
 - Initial Render deployment: https://dashboard.render.com/web/srv-dcfb4rt6e07s73c63tt0/deploys/dep-dcfb4s56e07s73c63ur0
 - Initial Vercel deployment: https://vercel.com/vamsi313s-projects/url-shortener-vamsi313/AMeinxdRa5nynNmAhXgySgGdYwQ8
-- Shared PostgreSQL dashboard: https://dashboard.render.com/d/dpg-dcf1shnf3r2c73feofr0-a
+- Database dashboard: [Neon production database](https://console.neon.tech/app/projects/calm-queen-68543233/branches/br-floral-rain-bfzemmfr)
 
 ## Vercel frontend
 
@@ -21,15 +21,15 @@ Set `VITE_API_URL=https://url-shortener-vamsi313.onrender.com/api` before buildi
 
 ## Render backend
 
-Git-connected `main`, Docker runtime, repository-root `./Dockerfile`, Oregon region, free 512 MB compute, health path `/health`. Docker builds the Java 17 JAR and runs it as a non-root account with the `prod` profile.
+`quicklink-api` runs from GitHub `main` using the Docker runtime, repository-root `./Dockerfile`, Oregon region, free 512 MB compute, health path `/health`. Docker builds the Java 17 JAR and runs it as a non-root account with the `prod` profile.
 
 Private environment settings: `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `FRONTEND_URL`, `PUBLIC_BASE_URL`. Use the exact Vercel origin for FRONTEND_URL and the Render origin without /api for PUBLIC_BASE_URL. Actual credentials are not included in this guide or repository.
 
 ## PostgreSQL
 
-The existing Render PostgreSQL server is reused. Citizen Connect uses `citizen_connect`, CampusFind uses `public`, and this application uses `url_shortener`. These are separate namespaces on shared infrastructure, not independent security accounts.
+QuickLink stores its links in `url_shortener.urls` in the shared Neon database `portfolio_apps`. ReFind uses `public`, and Voice2Gov uses `citizen_connect`.
 
-The database dashboard displayed **12 January 2027** as its expiry on 13 December 2026. Recheck the dashboard and arrange a backup/migration or suitable database plan before expiry. No paid plan was selected. An application without link expiry can still lose availability if its database expires.
+Set `DB_URL` in Render to `jdbc:postgresql://NEON_HOST/portfolio_apps?sslmode=verify-full&sslfactory=org.postgresql.ssl.DefaultJavaSSLFactory` using the direct Neon hostname. Store the database username and password in their separate Render settings. Existing links continue using the original short-link host.
 
 Local data was preserved in the separate `urlshortener` database on localhost:5433. Local frontend: 5190; local backend: 8082. No Redis process is needed.
 
